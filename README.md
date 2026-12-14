@@ -18,3 +18,26 @@ tar -xzf desktop465.tar.gz
 cmd /c copy /b desktop465.tar.gz.part* desktop465.tar.gz
 (Get-FileHash desktop465.tar.gz -Algorithm SHA256).Hash.ToLower()
 ```
+
+---
+
+# sxlab Session History Archive
+
+- **Archive**: `sxlab.tar.gz` (`1,021,437,742` bytes / `974.12` MB)
+- **SHA-256**: `2877f9d6fb61beb71735ba96dcb1f67dd0d40ff5c7df34f36028e722f48096f7`
+- **Split**: `21` parts (`sxlab.tar.gz.part00` .. `sxlab.tar.gz.part20`, 48 MiB each, to satisfy GitHub's 100 MB per-file limit)
+
+## Reassemble & Verify
+
+### Linux / macOS
+```bash
+cat sxlab.tar.gz.part* > sxlab.tar.gz
+sha256sum -c sxlab.tar.gz.sha256
+tar -xzf sxlab.tar.gz
+```
+
+### Windows PowerShell
+```powershell
+cmd /c copy /b sxlab.tar.gz.part* sxlab.tar.gz
+(Get-FileHash sxlab.tar.gz -Algorithm SHA256).Hash.ToLower()
+```
